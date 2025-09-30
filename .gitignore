@@ -6,6 +6,6 @@ dist/
 .vscode/
 .claude/
 .cursor/
-claude.md/
+CLAUDE.md/
 Obsidian Browser Extension Development Plan.md
 notes.md
