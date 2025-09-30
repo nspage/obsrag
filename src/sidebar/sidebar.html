@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ObsRAG Sidebar</title>
+  <link rel="stylesheet" href="sidebar.css">
+  <style>
+    /* Highlight.js theme - GitHub Dark */
+    .hljs {
+      display: block;
+      overflow-x: auto;
+      padding: 0;
+      background: #2d2d2d;
+      color: #f8f8f2;
+    }
+    .hljs-comment,
+    .hljs-quote {
+      color: #999;
+      font-style: italic;
+    }
+    .hljs-keyword,
+    .hljs-selector-tag,
+    .hljs-subst {
+      color: #f92672;
+    }
+    .hljs-number,
+    .hljs-literal,
+    .hljs-variable,
+    .hljs-template-variable,
+    .hljs-tag .hljs-attr {
+      color: #ae81ff;
+    }
+    .hljs-string,
+    .hljs-doctag {
+      color: #e6db74;
+    }
+    .hljs-title,
+    .hljs-section,
+    .hljs-selector-id {
+      color: #66d9ef;
+      font-weight: bold;
+    }
+    .hljs-type,
+    .hljs-class .hljs-title {
+      color: #66d9ef;
+    }
+    .hljs-tag,
+    .hljs-name,
+    .hljs-attribute {
+      color: #a6e22e;
+    }
+    .hljs-regexp,
+    .hljs-link {
+      color: #e9c062;
+    }
+    .hljs-symbol,
+    .hljs-bullet {
+      color: #e9c062;
+    }
+    .hljs-built_in,
+    .hljs-builtin-name {
+      color: #a6e22e;
+    }
+    .hljs-meta {
+      color: #75715e;
+    }
+    .hljs-deletion {
+      background: #f92672;
+    }
+    .hljs-addition {
+      background: #a6e22e;
+    }
+    .hljs-emphasis {
+      font-style: italic;
+    }
+    .hljs-strong {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <h1>ObsRAG</h1>
+          <p class="subtitle">Your Obsidian Vault</p>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <button id="theme-toggle" class="icon-btn" title="Toggle dark mode">🌙</button>
+          <button id="settings-btn" class="icon-btn" title="Settings">⚙️</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="vault-browser-container">
+      <div class="browser-header">
+        <h3>Select Folders & Files</h3>
+        <div class="browser-actions">
+          <button id="refresh-vault-btn" class="icon-btn" title="Refresh vault">🔄</button>
+          <button id="save-selection-btn" class="primary-btn">Save Selection</button>
+        </div>
+      </div>
+      <div class="search-filter">
+        <input
+          type="text"
+          id="filter-input"
+          placeholder="Filter items..."
+          autocomplete="off"
+        />
+      </div>
+      <div id="vault-tree" class="vault-tree">
+        <p class="placeholder">Loading vault structure...</p>
+      </div>
+    </div>
+
+    <div id="selected-items" class="selected-items-container hidden">
+      <div class="selected-header">
+        <h3>Quick Access</h3>
+        <div class="quick-access-actions">
+          <label class="selection-toggle">
+            <input type="checkbox" id="select-all-toggle" />
+            <span class="toggle-label">Select All</span>
+          </label>
+          <button id="export-selected-btn" class="icon-btn dropdown-toggle" disabled>Export ▾</button>
+          <div id="export-selected-menu" class="export-menu hidden">
+            <button id="export-selected-markdown" class="export-option">📝 As Markdown</button>
+            <button id="export-selected-copy" class="export-option">📋 Copy All</button>
+            <button id="export-selected-llm" class="export-option">🤖 For LLM Context</button>
+          </div>
+          <button id="show-browser-btn" class="icon-btn">📁 Browse Vault</button>
+        </div>
+      </div>
+      <div id="selected-list" class="selected-list">
+        <p class="placeholder">No items selected</p>
+      </div>
+    </div>
+
+    <div id="note-preview" class="note-preview hidden">
+      <div class="note-header">
+        <div class="header-left">
+          <button id="back-btn" class="icon-btn">← Back</button>
+          <button id="edit-mode-toggle" class="icon-btn">✏️ Edit</button>
+        </div>
+        <div class="export-group">
+          <button id="copy-btn" class="icon-btn">📋 Copy</button>
+          <button id="export-btn" class="icon-btn dropdown-toggle">💾 Export ▾</button>
+          <div id="export-menu" class="export-menu hidden">
+            <button id="export-markdown" class="export-option">📝 As Markdown</button>
+            <button id="export-formatted" class="export-option">✨ As Formatted Text</button>
+            <button id="export-context" class="export-option">🤖 For LLM Context</button>
+          </div>
+        </div>
+      </div>
+      <div id="note-view-mode" class="note-view-mode">
+        <div id="note-content" class="note-content"></div>
+      </div>
+      <div id="note-edit-mode" class="note-edit-mode hidden">
+        <div id="editor-container"></div>
+        <div class="edit-status">
+          <span id="save-status" class="save-status">Ready to edit</span>
+          <span id="conflict-warning" class="conflict-warning hidden">⚠️ Conflict detected</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="sidebar.js"></script>
+</body>
+</html>
